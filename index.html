@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Minha Rotina</title>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#0b5fff"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+    }
+  </script>
+</head>
+<body>
+  <header class="appbar">
+    <h1>Minha Rotina</h1>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs">
+    <a href="#/home" id="tab-home">🏠<span>Início</span></a>
+    <a href="#/treinos" id="tab-treinos">🏋️<span>Treinos</span></a>
+    <a href="#/alimentacao" id="tab-alim">🍽️<span>Alimentação</span></a>
+    <a href="#/metas" id="tab-metas">✅<span>Metas</span></a>
+    <a href="#/agenda" id="tab-agenda">🗓️<span>Agenda</span></a>
+    <a href="#/estudos" id="tab-estudos">📚<span>Estudos</span></a>
+    <a href="#/desejos" id="tab-desejos">🛒<span>Desejos</span></a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="idb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
